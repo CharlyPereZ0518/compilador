@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compilador Web - Procesamiento de Lenguaje</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>Compilador Web</h1>
+    </header>
+
+    <!-- DASHBOARD ESTADÍSTICAS -->
+    <div class="dashboard">
+        <div class="stat-card">
+            <div class="icon">📝</div>
+            <div class="label">Tokens</div>
+            <div class="value" id="tokenCount">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="icon">🌳</div>
+            <div class="label">Nodos AST</div>
+            <div class="value" id="nodeCount">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="icon">⚡</div>
+            <div class="label">Triplos</div>
+            <div class="value" id="tripleCount">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="icon">⏱️</div>
+            <div class="label">Tiempo (ms)</div>
+            <div class="value" id="timeMs">0</div>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="container">
+
+        <!-- EDITOR DE CÓDIGO -->
+        <section class="panel editor-panel">
+            <h2>📝 Editor de Código</h2>
+            <textarea id="codeArea" placeholder="Ej: x := 3 + 4 * 2; y := x * (1 + 5);"></textarea>
+            <button id="btnCompile">▶ COMPILAR</button>
+        </section>
+
+        <!-- ÁRBOL SINTÁCTICO -->
+        <section class="panel">
+            <h2>🌳 Árbol Sintáctico (AST)</h2>
+            <pre id="ast">Esperando compilación...</pre>
+        </section>
+
+        <!-- TRIPLOS ORIGINALES -->
+        <section class="panel">
+            <h2>📋 Código Intermedio (Triplos)</h2>
+            <pre id="triples">Esperando compilación...</pre>
+        </section>
+
+        <!-- TRIPLOS OPTIMIZADOS -->
+        <section class="panel">
+            <h2>✨ Código Optimizado</h2>
+            <pre id="optTriples">Esperando compilación...</pre>
+        </section>
+
+        <!-- CÓDIGO GENERADO -->
+        <section class="panel">
+            <h2>🐍 Código Generado (Python)</h2>
+            <pre id="genCode">Esperando compilación...</pre>
+        </section>
+
+        <!-- INFORMACIÓN -->
+        <section class="panel">
+            <h2>ℹ️ Información</h2>
+            <pre id="info">Compilador con optimizaciones avanzadas</pre>
+        </section>
+
+    </div>
+
+    <!-- INFORMACIÓN DEL COMPILADOR -->
+    <div class="compiler-info">
+        <p>Compilador Educativo v1.0 | Análisis Léxico → Sintáctico → Semántico → Optimización → Emisión de Código</p>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
