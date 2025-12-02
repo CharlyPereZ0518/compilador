@@ -126,7 +126,6 @@ def build_tree(tokens):
         eat("END")
         return AssignNode(name, expr)
     
-    # Construir el programa completo
     stmts = []
     while pos[0] < len(tokens):
         stmts.append(parse_stmt())

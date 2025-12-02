@@ -1,11 +1,3 @@
-# --------------------------------------------------------
-# generate(program):
-#   Generador de código intermedio optimizado con:
-#   - Reducción de temporales
-#   - Evaluación en árbol (postorden)
-#   - Minimización de instrucciones
-# --------------------------------------------------------
-
 def generate(program):
     """Genera triplos del programa minimizando temporales"""
     triples = []
@@ -24,15 +16,13 @@ def generate(program):
         """Recorrido postorden del AST minimizando temporales"""
         from .nodes import Number, Var, BinOp, AssignNode
         
-        # Números literales: retornar directamente
+        
         if isinstance(node, Number):
             return node.val
         
-        # Variables: retornar nombre
         if isinstance(node, Var):
             return node.name
         
-        # Operaciones binarias: evaluar recursivamente
         if isinstance(node, BinOp):
             left = walk(node.children[0])
             right = walk(node.children[1])
@@ -42,10 +32,8 @@ def generate(program):
         
         return None
     
-    # Procesar cada asignación del programa
     for stmt in program.children:
         val = walk(stmt.expr)
-        # Guardar el resultado en la variable destino
         emit_triple("store", val, None, stmt.name)
     
     return triples

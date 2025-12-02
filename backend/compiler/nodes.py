@@ -1,7 +1,4 @@
-# --------------------------------------------------------
-# Clases que representan los distintos nodos del AST.
-# Mejorado con información semántica y de tipo.
-# --------------------------------------------------------
+
 
 class Node:
     """Nodo base del AST con información semántica"""

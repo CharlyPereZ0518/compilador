@@ -6,30 +6,6 @@ Verifica:
     1. Que todas las variables usadas estén declaradas
     2. Que los tipos sean compatibles
     3. Detecta operaciones inválidas (div por cero, etc)
-
-BINARY_OPS = {"+": lambda a, b: a + b, "-": lambda a, b: a - b, 
-# --------------------------------------------------------
-# analyzer.check(program):
-#   Análisis semántico mejorado con:
-#   - Verificación de variables declaradas
-#   - Evaluación de constantes (constant folding)
-#   - Detección de variables no usadas
-#   - Optimización en tiempo de compilación
-# ========================================================
-# ANALYZER - Análisis Semántico
-# ========================================================
-# Este módulo realiza el análisis semántico del programa.
-# Verifica:
-#   1. Que todas las variables usadas estén declaradas
-#   2. Que los tipos sean compatibles
-#   3. Detecta operaciones inválidas (div por cero, etc)
-#   4. Optimiza constantes en tiempo de compilación
-    4. Optimiza constantes en tiempo de compilación
-Funciones:
-    - check(program): Realiza análisis semántico completo
-    - collect_vars(expr): Recolecta variables en expresión
-    - is_constant_expr(expr): Verifica si expr es constante
-    - eval_expr(expr, env): Evalúa expresión con optimización
 """
 
 BINARY_OPS = {"+": lambda a, b: a + b, "-": lambda a, b: a - b,
@@ -40,11 +16,11 @@ def check(program):
     declared = {}
     used_vars = set()
     
-    # Primera pasada: recolectar todas las variables y detectar uso
+    
     for stmt in program.children:
         collect_vars(stmt.expr, used_vars)
     
-    # Segunda pasada: evaluar y validar
+    
     for stmt in program.children:
         try:
             val = eval_expr(stmt.expr, declared)

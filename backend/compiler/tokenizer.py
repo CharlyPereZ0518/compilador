@@ -18,8 +18,6 @@ Tokens soportados:
 
 import re
 
-# Especificación de tokens con expresiones regulares
-# El orden es importante: ASSIGN debe venir antes que otros tokens
 TOKEN_SPECS = [
     ("INT",     r"\d+"),               # Números enteros
     ("NAME",    r"[A-Za-z_]\w*"),      # Identificadores
@@ -29,13 +27,10 @@ TOKEN_SPECS = [
     ("SLASH",   r"/"),                 # División
     ("ASSIGN",  r":="),                # Asignación (:=)
     ("LP",      r"\("),                # Paréntesis izquierdo
-    ("RP",      r"\)"),                # Paréntesis derecho
-    ("END",     r";"),                 # Fin de instrucción
-    ("SKIP",    r"[ \t]+"),            # Ignorar espacios y tabs
+    ("RP",      r"\)"),                
+    ("END",     r";"),                
+    ("SKIP",    r"[ \t]+"),            
 ]
-
-# Compilar la expresión regular maestra una sola vez
-# Esto mejora el rendimiento al no recompilar en cada escaneo
 MASTER = re.compile("|".join(f"(?P<{n}>{p})" for n,p in TOKEN_SPECS))
 
 def scan(text):
@@ -55,11 +50,8 @@ def scan(text):
     """
     result = []
     
-    # Iterar sobre todas las coincidencias en el texto
     for match in MASTER.finditer(text):
         kind = match.lastgroup
-        
-        # Ignorar espacios en blanco (SKIP)
         if kind != "SKIP":
             result.append((kind, match.group()))
     
